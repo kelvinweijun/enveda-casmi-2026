@@ -12,6 +12,12 @@ A research archive for [Molecule ID From Mass Spectra](https://www.kaggle.com/co
 
 **The most useful finding was a reversal.** Four entries tied at the displayed public maximum. Their private scores ranged from 0.372 to 0.376. A model that kept the first guess fixed and reranked the rest scored only 0.524 publicly, yet reached 0.378 privately. The leaderboard reports 0.376 for the team. See the [postmortem](docs/POSTMORTEM.md) for the validation failure, timing and limitations.
 
+## Trained models
+
+[Download the trained models on Hugging Face](https://huggingface.co/tensorhydra/enveda-casmi-2026-checkpoints). The archive includes 52 neural checkpoints in SafeTensors format, the baseline ranker and fitted reranking parameters. The model card shows how to load GraphNet.
+
+Use the [checkpoint manifest](https://huggingface.co/tensorhydra/enveda-casmi-2026-checkpoints/blob/main/manifest.json) to find individual files and their SHA-256 hashes. After downloading the full archive, run `python verify.py` from its root to check all 91 artifacts.
+
 ## Explore the results
 
 Run this from the repository root with Python 3.11. It uses the standard library and the bundled [submission history](results/submissions.csv).
@@ -50,4 +56,4 @@ The [baseline notebook](notebooks/casmi26_meta_pipeline.ipynb) and command-line 
 | [Results](results/) | Sanitized scores, aggregate validation tables and notebook provenance |
 | [Reproduction notes](docs/REPRODUCIBILITY.md) | Stage guide, assumptions, external inputs and attribution |
 
-This is a private research archive. Competition data, third-party notebook bundles, authentication files, trained checkpoints and raw predictions remain outside the repository.
+The trained checkpoints are hosted separately on Hugging Face. This repository excludes competition data, third-party notebook bundles, authentication files and raw predictions.
