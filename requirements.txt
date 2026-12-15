@@ -1,0 +1,18 @@
+numpy>=1.24
+pandas>=2.0
+pyarrow>=14.0
+scikit-learn>=1.3
+scipy>=1.10
+pyyaml>=6.0
+joblib>=1.3
+tqdm>=4.65
+# optional but strongly recommended: 400M-peak library search is ~20x faster
+numba>=0.58
+# the metric pins RDKit 2026.03.3 - use exactly that version for final scoring
+rdkit==2026.3.3
+torch>=2.1
+tokenizers>=0.15
+
+threadpoolctl>=3
+pytest>=7
+matplotlib>=3.7

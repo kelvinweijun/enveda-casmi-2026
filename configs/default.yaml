@@ -1,0 +1,125 @@
+# Local training defaults. Override using --set key=value.
+paths:
+  comp_dir: ""            # empty -> /kaggle/input/competitions/... if present, else cwd
+  working: ""
+  artifacts: "artifacts"
+
+library:
+  ingest_libs: null       # null = all 11 libraries (2.54M spectra)
+  max_spectra: null
+  max_per_structure: null # set e.g. 5 to cap RAM on an 8 GB machine
+  ppm_window: 8.5         # timsTOF: 99% of precursor masses inside ~5 ppm
+  ppm_fallback: 30.0
+  int_floor: 0.002
+  max_peaks: 256
+  int_power: 1.0
+  entropy_weight: true
+  mz_tol: 0.01
+  cache: true
+
+pool:
+  external_smiles_files: ["artifacts/pool_coconut.parquet"]   # COCONUT 2.0 export (smiles column)
+  fp_bits: 2048
+  use_maccs: true
+  ppm_window: 8.5
+  ppm_fallback: 30.0
+  max_candidates: 4000
+
+analog:
+  enabled: true
+  window_da: 200.0
+  n_analog: 100
+  sim_power: 4.0          # p=1 -> 0.498, p=4 -> 0.525 class-2 MRR (public ablation)
+
+frag:
+  enabled: true
+  max_breaks: 2
+  max_bonds: 34
+  workers: 4
+  max_candidates: 300       # MetFrag-lite shortlist depth
+
+fpnet:
+  enabled: true
+  checkpoint: ""          # empty = auto-discover artifacts/fpnet*.pt; explicit file/glob wins
+  nbits: 2048
+  d_model: 512
+  layers: 6
+  heads: 8
+  dropout: 0.1
+  max_peaks: 128
+  batch_size: 128
+  lr: 0.0001
+  epochs: 3
+  max_train_spectra: 300000
+  val_fraction: 0.02
+
+denovo:
+  enabled: false
+  max_peaks: 128
+  vocab_size: 512
+  d_model: 512
+  layers: 4
+  heads: 8
+  lr: 0.00005
+  epochs: 1
+  max_train_spectra: 200000
+  n_samples: 25
+  temperature: 1.0
+  max_new_tokens: 60
+
+ranker:
+  enabled: true
+  priors: [0.30, 0.60]
+  seeds: [0, 1, 2, 3]
+  rows_per_molecule: 60
+  checkpoint: ""
+  gbm:
+    max_depth: 6
+    max_iter: 500
+    learning_rate: 0.03
+    min_samples_leaf: 80
+    l2_regularization: 1.0
+
+prior:
+  enabled: false
+  mu: 0.15
+  file: "artifacts/pool_popularity_prior.csv"
+
+pubchem:
+  enabled: false           # PubChem-only channel (tier npy dir required)
+  pc_dir: "tools/_tier"
+  pop_dir: "tools/_tier"
+  pop_lam: 0.25
+  lib_tau: 0.9
+  rel_th: 600.0
+  s_tau: 6.0
+  pop_tau: 5.0
+  promote_rel: 250.0
+  max_window: 6000
+  workers: 2
+
+fusion:
+  alpha_library: 1.0
+  alpha_analog: 0.8
+  alpha_fpnet: 0.9
+  alpha_frag: 0.4
+  lib_gate: 0.99
+  topn: 60
+
+inference:
+  topn: 25
+  fallback_smiles: "CCO"
+  smoke_n: null
+
+validation:
+  n_holdout: 100          # evaluation molecules - never used to train anything
+  n_sim_holdout: 200      # molecules simulated into ranker rows (disjoint, seed 1)
+  seed: 0
+  sim_seed: 1
+  mode: "class2"          # class1 = other library spectra stay, class2 = fully purged
+  pool_purge: false       # also drop hold-out keys from the candidate pool (out-of-pool regime)
+  holdout_lib: "enveda-np-examples"
+  max_spectra_per_molecule: 16
+
+seed: 0
+num_threads: 0            # 0 = auto (cpu_count - 2, capped at 12)
