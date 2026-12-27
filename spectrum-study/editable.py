@@ -95,4 +95,9 @@ for page,page_text in enumerate(s.strip().split('\n\n---\n\n')):
             if ref:
                 p.paragraph_format.left_indent=Inches(.18)
                 p.paragraph_format.first_line_indent=Inches(-.18)
+for paragraph in doc.paragraphs:
+    if paragraph.paragraph_format.page_break_before:break
+    paragraph.paragraph_format.space_after=Pt(4)
+    paragraph.paragraph_format.space_before=Pt(0)
+    paragraph.paragraph_format.line_spacing=1.04
 doc.save(root/'output/spectrum-centering.docx')
