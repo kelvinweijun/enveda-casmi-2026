@@ -1,6 +1,6 @@
 # Shared score offsets obscure isomer discrimination in neural MS/MS retrieval
 
-**tensorhydra** · [Preprint and downloadable files](https://github.com/kelvinweijun/enveda-casmi-2026/releases/tag/spectrum-centering-v1) · [Primary plan](protocol.md) · [External plan](external-plan.md) · [Amendments](amendments.md) · [Frozen models](baseline-plan.md) · [Learning curves](extension.md)
+**tensorhydra** · [Preprint version 2](https://github.com/kelvinweijun/enveda-casmi-2026/releases/tag/spectrum-centering-v2) · [Version history and GPU methods](version-2.md) · [Primary plan](protocol.md) · [External plan](external-plan.md) · [Amendments](amendments.md) · [Frozen models](baseline-plan.md) · [Learning curves](extension.md)
 
 This package accompanies a controlled evaluation of two-candidate molecular retrieval from experimental spectra. Each candidate is also queried with its own spectrum. A common candidate preference can leave the same winner for both queries even when relative scores move in the correct direction.
 
@@ -13,14 +13,14 @@ The study supports comparing against a pooled background. The two main panels do
 
 ### Comparison on the same pairs
 
-The table uses both models’ complete cases and excludes pairs with either connectivity in the public MassSpecGym training or validation folds. Actual pretraining exposure is uncertain. Each panel used a capped sample of 1,024 pairs before this screen. Accuracies below are for a binary choice with guaranteed target presence.
+Both pretrained systems produced valid scores for all 6,570 pairs. The table excludes pairs with either connectivity in the public MassSpecGym training or validation folds. Actual pretraining exposure is uncertain. Accuracies are for a binary choice with guaranteed target presence.
 
 | Panel | Screened pairs | MIST raw → centered | ICEBERG raw → centered |
 | --- | ---: | ---: | ---: |
-| A | 1,024 | 64.60% → 67.14% | 95.17% → 95.21% |
-| B | 707 | 66.76% → 69.31% | 95.97% → 95.97% |
+| A · timsTOF | 4,095 | 63.71% → 67.19% | 95.76% → 95.69% |
+| B · Orbitrap | 1,707 | 67.14% → 69.42% | 95.62% → 95.66% |
 
-The change for MIST was +2.54 and +2.55 percentage points. The intervals for ICEBERG include zero in both panels. See [all estimates and paired contrasts](results/frozen.csv). On 2,004 selected MassSpecGym test queries with longer candidate lists, the original fingerprint network's mean reciprocal rank rose from 0.0847 to 0.0955 and its top-1 change remained uncertain.
+MIST gained 3.48 and 2.28 percentage points. The intervals for ICEBERG include zero in both panels. See [all estimates and paired contrasts](results/frozen.csv) and the [original versus additional pairs](results/runtime.csv). On 2,004 selected MassSpecGym test queries with longer candidate lists, the original fingerprint network's mean reciprocal rank rose from 0.0847 to 0.0955 and its top-1 change remained uncertain.
 
 ## Verify the primary result without spectra or credentials
 
@@ -31,6 +31,7 @@ python -m pip install numpy==1.26.4
 python -m unittest -v test_study
 python replay.py
 python compare.py
+python gpu_sensitivity.py
 ```
 
 The replay verifies 36 means in three exposure arms from aggregate frequencies. The reference changes in percentage points are 9.521 [8.744, 10.282] and 5.585 [4.574, 6.615]. Sorting observations by outcome changes the random bootstrap samples slightly. The sorted replay gives [8.752, 10.295] and [4.554, 6.615]. The frozen comparisons use the sorted order throughout. Run without Python optimization so the consistency assertions are active. Use a working copy because compare.py regenerates results/frozen.csv.
@@ -88,16 +89,23 @@ python external.py --pairwise
 python overlap.py
 python mist_cpu.py --fetch
 python mist_cpu.py
+python make_job.py YOUR_KAGGLE_USERNAME
+```
+
+Follow the [GPU instructions](version-2.md) to generate the two ICEBERG margin files under cache/gpu-v2. Then run the commands below. The CPU subset is needed only to rebuild the original-sample agreement counts.
+
+```sh
+python compare.py --collect kaggle
 python ice_cpu.py --fetch
 python ice_cpu.py --limit 1024
-python compare.py --collect cpu --ice-limit 1024
+python gpu_sensitivity.py --export
 ```
 
 MIST uses the [Zenodo weights](https://zenodo.org/records/11580401) and [MassSpecGym implementation](https://github.com/Janne98/mist/tree/16b44380097c658f36a4e6043a63988f47abf9ce). ICEBERG uses the [packaged predictor](https://www.kaggle.com/datasets/ahmedberatozer/casmi26-iceberg) derived from [ms-pred](https://github.com/coleygroup/ms-pred/tree/708148c2a8eb0c32120644436fefd2fe90cd2214). The local adapters replace training-only base classes and logging hooks, load weights strictly and run in evaluation mode. Local ICEBERG uses RDKit 2026.03.6. The original package targets 2025.03.6 and changes in kekulization can affect predictions.
 
-The preprint comparison uses 1,024 pairs per panel selected by the original formula ordering before screening. Full MIST used all 6,570 pairs. The resource amendment records when we set the cap. Omit both limit options to run the larger ICEBERG experiment in a new working copy. Score digests cover the selected row prefix as a contiguous little-endian float64 matrix. Each row contains the two target margins followed by 16 donor margins.
+The version 1 CPU comparison used the first 1,024 pairs per panel in the original formula ordering. Version 2 uses GPU predictions for every pair, including that subset. Score digests cover the selected rows as a contiguous little-endian float64 matrix. Each row contains the two target margins followed by 16 donor margins.
 
-6. The release includes the Markdown source as manuscript.md. Put it in this directory, then run `python render.py` and `python editable.py`. The renderer reads the results and draws three figures. The prose and Markdown tables need checking when recomputing results. Figure PNG export uses Poppler's pdftoppm. The reference PDF uses Windows Georgia and Calibri fonts. Liberation 2 fonts on Linux are the fallback. Figure 2 requires the two archive evaluations or the distributed estimates file.
+6. The release includes the Markdown source as manuscript.md. Put it in this directory, then run `python render.py` and `python editable.py`. The renderer reads the results and draws four figures. The prose and Markdown tables need checking when recomputing results. Figure PNG export uses Poppler's pdftoppm. The reference PDF uses Windows Georgia and Calibri fonts. Liberation 2 fonts on Linux are the fallback. Figure 2 requires the two archive evaluations or the distributed estimates file.
 
 ## Data dictionary
 
@@ -107,6 +115,7 @@ The preprint comparison uses 1,024 pairs per panel selected by the original form
 | controlled_counts.csv | Frequencies of decision vectors grouped by panel and exposure. Divide scores by 24 |
 | decision_counts.csv, mist_counts.csv | Joint frozen comparison and full MIST frequencies by panel and overlap count. Divide scores by 12 and 4 respectively |
 | frozen.csv, coverage.json, fold_overlap.json | Matched estimates, coverage counts, score file hashes and connectivity screen |
+| runtime_counts.csv, runtime.csv, gpu_provenance.json | Original CPU and GPU comparison, additional pairs, environment and job hashes |
 | open_replication.csv, curve_*.csv | First public replication and post hoc checkpoints, including within-formula contrasts |
 | pair_scores.csv.gz | Local output of audit.py --export for block analysis. Excluded from distribution |
 | estimates.csv, seeds.csv | Formula means by exposure, sensitivity subset, model, and individual seed. Proportions use a 0 to 1 scale. Contrasts are signed |

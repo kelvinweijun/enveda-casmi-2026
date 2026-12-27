@@ -14,7 +14,7 @@ A research archive for [Molecule ID From Mass Spectra](https://www.kaggle.com/co
 
 ## Follow-up research
 
-[Shared score offsets obscure isomer discrimination in neural MS/MS retrieval](https://github.com/kelvinweijun/enveda-casmi-2026/releases/tag/spectrum-centering-v1) is a preprint by tensorhydra. On the same screened isomer pairs, subtracting a background score helped MIST by about 2.5 percentage points on each panel. ICEBERG already exceeded 95% accuracy in these two-candidate tests and changed little. The [study code and aggregate results](spectrum-study/) include a replay that requires no competition data.
+[Shared score offsets obscure isomer discrimination in neural MS/MS retrieval](https://github.com/kelvinweijun/enveda-casmi-2026/releases/tag/spectrum-centering-v2) is a preprint by tensorhydra. Version 2 expands ICEBERG evaluation to all 6,570 pairs. After screening for training overlap, subtracting a background score helped MIST by 3.48 percentage points on timsTOF and 2.28 on Orbitrap. ICEBERG already exceeded 95% accuracy in these two-candidate tests and changed little. The [study code and aggregate results](spectrum-study/) include a replay that requires no competition data.
 
 ## Trained models
 

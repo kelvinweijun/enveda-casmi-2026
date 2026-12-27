@@ -1,36 +1,36 @@
 {
   "A": {
     "total": 4096,
-    "source": "cpu",
-    "ice_planned": 1024,
+    "source": "kaggle",
+    "ice_planned": 4096,
     "mist": {
       "own": 4096,
       "complete": 4096,
       "sha256": "dbd9ee33ac99333e18e5ec612b94649be156416c344d1174ba7f8bb6d963f91c"
     },
     "ice": {
-      "own": 1024,
-      "complete": 1024,
-      "sha256": "af00ad49297968c8b35d72d46e60cba117d5b6e97bb051d5e470e277d17cedfd"
+      "own": 4096,
+      "complete": 4096,
+      "sha256": "f287abe80368a8e6aecd6a6e515423c90154d2648af928eee3434d1f08244ea9"
     },
-    "common": 1024,
-    "common_screened": 1024
+    "common": 4096,
+    "common_screened": 4095
   },
   "B": {
     "total": 2474,
-    "source": "cpu",
-    "ice_planned": 1024,
+    "source": "kaggle",
+    "ice_planned": 2474,
     "mist": {
       "own": 2474,
       "complete": 2474,
       "sha256": "bcbd88cace283a5547dad0e51c1645748e6423d7d908a83ffd9a405c738083ff"
     },
     "ice": {
-      "own": 1024,
-      "complete": 1024,
-      "sha256": "37bf2cfb89a8e71f39bc3cb166406d9b9ed6e3239603b8fcd27636d8719313cc"
+      "own": 2474,
+      "complete": 2474,
+      "sha256": "ebe1585eb3140d60999dd01908c1bafe86353c9102adc6be8f1785339a63e3e7"
     },
-    "common": 1024,
-    "common_screened": 707
+    "common": 2474,
+    "common_screened": 1707
   }
 }

@@ -51,8 +51,8 @@ def bootstrap(arr):
     n=len(arr)
     rng=np.random.default_rng(603)
     draws=[]
-    for _ in range(100):
-        ix=rng.integers(n,size=(100,n),dtype=np.int32)
+    for _ in range(500):
+        ix=rng.integers(n,size=(20,n),dtype=np.int32)
         draws.append(arr[ix].mean(axis=1))
     return np.quantile(np.vstack(draws),[.025,.975],axis=0)
 

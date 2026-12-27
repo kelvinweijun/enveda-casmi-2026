@@ -30,7 +30,7 @@ for k,fs in [('Heading 1',17),('Heading 2',13),('Title',24)]:
     style.paragraph_format.space_before=Pt(6)
     style.paragraph_format.space_after=Pt(5)
 header=sec.header.paragraphs[0]
-run=header.add_run('TENSORHYDRA    /    PREPRINT    •    VERSION 1')
+run=header.add_run('TENSORHYDRA    /    PREPRINT    •    VERSION 2')
 run.bold=True
 run.font.name='Calibri'
 run.font.size=Pt(9)
@@ -100,4 +100,14 @@ for paragraph in doc.paragraphs:
     paragraph.paragraph_format.space_after=Pt(4)
     paragraph.paragraph_format.space_before=Pt(0)
     paragraph.paragraph_format.line_spacing=1.04
+reduce_spacing=False
+for paragraph in doc.paragraphs:
+    if paragraph.text.startswith('6   Frozen MIST'):
+        reduce_spacing=True
+    elif paragraph.text.startswith('7   Public replication'):
+        break
+    elif not reduce_spacing:
+        continue
+    paragraph.paragraph_format.space_after=Pt(5)
+    paragraph.paragraph_format.line_spacing=1.1
 doc.save(root/'output/spectrum-centering.docx')

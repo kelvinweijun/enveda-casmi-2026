@@ -1,0 +1,19 @@
+{
+  "preprint_version": 2,
+  "inference": "ICEBERG 2.1 msg_all",
+  "kaggle_kernel_version": 2,
+  "job_sha256": "f60d90b8f738f438d25edee2875e3e84454498d53ffde24acf419d088d0eded5",
+  "template_sha256": "77845d34b0efcedd70d9b53981914bef963dc387da603a2a4932fdef9290904c",
+  "hash_convention": "UTF-8 source with LF newlines. The template replaces the compressed panel index assignment with PAYLOAD = None.",
+  "gpu": "Tesla T4",
+  "torch": "2.11.0+cu130",
+  "rdkit": "2025.03.6",
+  "python": "3.13",
+  "selection_verified": true,
+  "complete_pairs": {"A":4096,"B":2474},
+  "failed_predictions": {"A":0,"B":0},
+  "cpu_sha256": {
+    "A": "af00ad49297968c8b35d72d46e60cba117d5b6e97bb051d5e470e277d17cedfd",
+    "B": "37bf2cfb89a8e71f39bc3cb166406d9b9ed6e3239603b8fcd27636d8719313cc"
+  }
+}

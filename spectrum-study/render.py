@@ -117,6 +117,34 @@ def forest(y):
             pt(axis(a),v,2.55,c,j)
             label(R-90+58*j,base-3,f'{a:+.2f}'.replace('-','−'),10.1,'Label',c,'center')
 
+def frozen(y):
+    main=read_table('frozen.csv')
+    runs=read_table('runtime.csv')
+    tests=[('Original pairs, CPU','original_screened','cpu_change'),
+           ('Original pairs, GPU','original_screened','change'),
+           ('Additional pairs, GPU','additional_screened','change'),
+           ('All screened pairs, GPU','common_screened_ice','change')]
+    rect(L,y-125,width,24,pale)
+    for i,(name,arm,k) in enumerate(tests):
+        label(L+4,y-44-i*24,name,10.4,'Label' if i==3 else 'Sans',ink)
+    for idx,lab in enumerate('AB'):
+        start=L+132+idx*187
+        c=teal if idx==0 else rust
+        label(start+80,y-12,('A   timsTOF','B   Orbitrap')[idx],11,'Label',c,'center')
+        def x(t):return start+7+(t+.5)*106
+        for val in (-.5,0,.5):
+            line(x(val),y-21,x(val),y-126,gray if val==0 else rule,1 if val==0 else .6)
+            label(x(val),y-138,str(val).replace('-','−'),9,'Sans',gray,'center')
+        for i,(_,arm,k) in enumerate(tests):
+            mean,lo,hi=(main if i==3 else runs)[lab,arm,k]
+            assert -.5<=lo<=mean<=hi<=.8
+            v=y-40-24*i
+            line(x(lo),v,x(hi),v,c,1.45)
+            for end in (lo,hi):line(x(end),v-3,x(end),v+3,c,.9)
+            pt(x(mean),v,3,c,idx)
+            label(start+177,v-3.5,format(mean,'+.2f').replace('-','−'),10,'Label',c,'right')
+    label((L+R)/2,y-155,'Change in accuracy (percentage points)',10,'Label',gray,'center')
+
 def curves(y):
     steps=['72','168','480','768']
     for j,key in enumerate('ABCD'):
@@ -161,7 +189,7 @@ def table(block,y,scale,draw):
     return y-ht*len(rows)-6
 
 def running(i):
-    label(L,H-34,'TENSORHYDRA    /    PREPRINT    •    VERSION 1',9.4,'Label',teal)
+    label(L,H-34,'TENSORHYDRA    /    PREPRINT    •    VERSION 2',9.4,'Label',teal)
     label(R,H-34,'TANDEM MASS SPECTROMETRY',9.4,'Label',gray,'right')
     line(L,H-43,R,H-43,rule,.75)
     line(L,42,R,42)
@@ -176,6 +204,10 @@ def layout(content,i,scale,draw=False):
             y=table(b,y,scale,draw)
             continue
         if b.startswith('!['):
+            if 'frozen.png' in b:
+                if draw:frozen(y)
+                y-=163
+                continue
             if 'curves.png' in b:
                 if draw:curves(y)
                 y-=192
@@ -244,7 +276,7 @@ import subprocess,shutil
 if shutil.which('pdftoppm'):
     (ROOT/'figures').mkdir(exist_ok=True)
     (ROOT/'tmp'/'pdfs').mkdir(parents=True,exist_ok=True)
-    for stem,chart,h in [('accuracy',accuracy,123),('forest',forest,209),('curves',curves,200)]:
+    for stem,chart,h in [('accuracy',accuracy,123),('forest',forest,209),('curves',curves,200),('frozen',frozen,170)]:
         path=ROOT/'tmp'/'pdfs'/(stem+'.pdf')
         pdf=canvas.Canvas(str(path),pagesize=(width+20,h),invariant=1)
         pdf.translate(10-L,0)

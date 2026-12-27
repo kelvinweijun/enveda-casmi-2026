@@ -35,7 +35,7 @@ def collect(source,limit=None):
         m={}
         stats=coverage[lab]={'total':count,'source':source,'ice_planned':min(limit or count,count)}
         for model in METHODS[1:]:
-            path=(CACHE/f'{lab}_{model}_cpu.npy') if source=='cpu' or model=='mist' else (CACHE/'kaggle'/f'{lab}_{model}.npy')
+            path=(CACHE/f'{lab}_{model}_cpu.npy') if source=='cpu' or model=='mist' else (CACHE/'gpu-v2'/f'{lab}_{model}.npy')
             x=m[model]=np.load(path)
             if model=='ice' and limit:
                 x[limit:]=np.nan
@@ -83,7 +83,7 @@ def replay():
                 stat.update(change=stat['corrected']-stat['raw'])
                 blocks[model]=stat
                 report(rows,lab,sub+'_'+model,stat)
-            for a,b in [('mist','mlp'),('ice','mlp'),('ice','mist')]:
+            for a,b in [('mist','mlp'),('ice','mlp'),('ice','mist'),('mist','ice')]:
                 report(rows,lab,sub+'_'+a+'_minus_'+b,{k:blocks[a][k]-blocks[b][k] for k in blocks[a]})
     write('frozen',rows)
 
