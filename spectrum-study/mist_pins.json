@@ -1,0 +1,13 @@
+{
+  "source_commit": "16b44380097c658f36a4e6043a63988f47abf9ce",
+  "files": {
+    "utils/chem_utils.py": "cc7e51903497123fb59de8832869d0c53fc71461233faea848c798048c568eac",
+    "utils/spectra_utils.py": "74d56891f24baeac6cb02f3b5fb960ca5704fdce7d391c6393b57d719b5d1e16",
+    "data/data.py": "aa3a2cfb5e33599b93a805139952414e3b3aee10d23504bebea6f95d59928ec5",
+    "data/featurizers.py": "8bd25b14c05359b0eccfe7ce70ed42139ec1858bc6556aa1f73aea66afb3d0e8",
+    "models/transformer_layer.py": "775315ffb3091118cdc25986dfcf56a30d1408e9495a80758f2ae53002143c67",
+    "models/form_embedders.py": "d78eb534bbb9dbc9a3bbd414b97b8c88df1caa94695fdedf9f5acfedc175ed0f",
+    "models/modules.py": "04a97b7195a08333cff8bd83145a33d32917721347106d1d2dfb804d1524384e",
+    "models/mist_model.py": "ff196602106106512035aed4881f464fbf215c52dac39cd0c1dbdf18fbe6f082"
+  }
+}

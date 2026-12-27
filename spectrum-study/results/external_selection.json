@@ -1,0 +1,17 @@
+{
+  "input_spectra": 14066,
+  "instrument_mass": 13677,
+  "unused": 10765,
+  "before_qc": 2031,
+  "precursor_mismatch": 6,
+  "identity_mismatch": 2,
+  "reservoir": 2023,
+  "Orbitrap": 1725,
+  "QTOF": 279,
+  "queries": 2004,
+  "min_pool": 2,
+  "max_pool": 256,
+  "median_pool": 256.0,
+  "mean_pool": 172.23852295409182,
+  "sample_digest": "8859088deb4eabb07f50eaa63a958b58395502451aa9378ded5f2c3605ef2f83"
+}

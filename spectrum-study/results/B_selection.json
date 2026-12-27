@@ -1,0 +1,12 @@
+{
+  "eligible_rows": 98318,
+  "both_energies": 20222,
+  "other_panel_formula_keys_removed": 4179,
+  "pilot_keys_removed": 108,
+  "eligible_formulas": 2482,
+  "no_donors": 7,
+  "balance_trim": 1,
+  "pairs": 2474,
+  "fp_ties": 0,
+  "selection_sha256": "ff7f5483bb8185cad3791ab0b0f2e3093524cd6ad62607ed543dfe86737ae6d7"
+}

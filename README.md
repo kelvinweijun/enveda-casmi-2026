@@ -12,6 +12,10 @@ A research archive for [Molecule ID From Mass Spectra](https://www.kaggle.com/co
 
 **The most useful finding was a reversal.** Four entries tied at the displayed public maximum. Their private scores ranged from 0.372 to 0.376. A model that kept the first guess fixed and reranked the rest scored only 0.524 publicly, yet reached 0.378 privately. The leaderboard reports 0.376 for the team. See the [postmortem](docs/POSTMORTEM.md) for the validation failure, timing and limitations.
 
+## Follow-up research
+
+[Shared score offsets obscure isomer discrimination in neural MS/MS retrieval](https://github.com/kelvinweijun/enveda-casmi-2026/releases/tag/spectrum-centering-v1) is a preprint by tensorhydra. On the same screened isomer pairs, subtracting a background score helped MIST by about 2.5 percentage points on each panel. ICEBERG already exceeded 95% accuracy in these two-candidate tests and changed little. The [study code and aggregate results](spectrum-study/) include a replay that requires no competition data.
+
 ## Trained models
 
 [Download the trained models on Hugging Face](https://huggingface.co/tensorhydra/enveda-casmi-2026-checkpoints). The archive includes 52 neural checkpoints in SafeTensors format, the baseline ranker and fitted reranking parameters. The model card shows how to load GraphNet.

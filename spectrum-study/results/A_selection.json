@@ -1,0 +1,10 @@
+{
+  "eligible_rows": 331046,
+  "both_energies": 163770,
+  "pilot_keys_removed": 219,
+  "eligible_formulas": 12868,
+  "no_donors": 0,
+  "pairs": 4096,
+  "fp_ties": 0,
+  "selection_sha256": "201ac4a025343636b045c94a01e7b1224d8a5e9415058461da35542318ae7bb9"
+}
